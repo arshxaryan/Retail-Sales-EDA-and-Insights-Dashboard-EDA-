@@ -46,9 +46,31 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* Keep KPI metric cards aligned even when labels wrap */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+    .stApp {
+        background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+    }
+    .block-container { padding-top: 1.5rem; padding-bottom: 2rem; max-width: 1400px; }
+    /* Hero */
+    .hero {
+        background: linear-gradient(135deg, #1d3557 0%, #457b9d 60%, #2a9d8f 100%);
+        color: white;
+        padding: 1.6rem 1.8rem;
+        border-radius: 18px;
+        margin-bottom: 1rem;
+        box-shadow: 0 10px 30px rgba(29,53,87,0.12);
+    }
+    .hero h1 { margin: 0; font-size: 2rem; font-weight: 700; color: white; }
+    .hero p { margin: .45rem 0 0 0; opacity: .92; font-size: 0.98rem; }
+    /* KPI cards */
     [data-testid="stMetric"] {
         min-height: 120px;
+        background: #ffffff;
+        padding: 1rem 1rem 0.8rem 1rem;
+        border-radius: 16px;
+        border: 1px solid #e8eef5;
+        box-shadow: 0 4px 14px rgba(29,53,87,0.05);
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -57,10 +79,48 @@ st.markdown(
         min-height: 2.5rem;
         display: flex;
         align-items: flex-end;
+        font-weight: 600;
+        color: #5c6b7a;
     }
     [data-testid="stMetricValue"] {
         line-height: 1.2;
+        color: #1d3557;
+        font-weight: 700;
     }
+    /* Sidebar */
+    section[data-testid="stSidebar"] {
+        background: #fbfcfe;
+        border-right: 1px solid #e9eef4;
+    }
+    section[data-testid="stSidebar"] .block-container { padding-top: 1.2rem; }
+    /* Headings */
+    h2, h3 { color: #1d3557 !important; letter-spacing: -0.02em; }
+    /* Plotly containers */
+    [data-testid="stPlotlyChart"] {
+        background: #ffffff;
+        border: 1px solid #e8eef5;
+        border-radius: 16px;
+        padding: 0.5rem;
+        box-shadow: 0 4px 14px rgba(29,53,87,0.04);
+    }
+    /* Buttons / download */
+    .stDownloadButton button, .stButton button {
+        border-radius: 10px;
+        border: 1px solid #d7e3ef;
+        font-weight: 600;
+    }
+    .stDownloadButton button:hover, .stButton button:hover {
+        border-color: #457b9d;
+        color: #1d3557;
+    }
+    /* Dataframe */
+    [data-testid="stDataFrame"] {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e8eef5;
+    }
+    /* Small info text */
+    .small-note { color: #64748b; font-size: 0.9rem; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -161,11 +221,14 @@ def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None
 
 
 def main() -> None:
-    st.title("Retail Sales EDA and Insights Dashboard")
-    st.caption(
-        "A beginner-friendly Streamlit dashboard built on the same cleaning "
-        "pipeline as the notebook. Use the sidebar to filter the view. "
-        "For any CSV file, open **Upload & Analyze** from the Pages menu."
+    st.markdown(
+        """
+        <div class="hero">
+          <h1>Retail Sales EDA and Insights Dashboard</h1>
+          <p>Explore sales, profit, customers, and trends with interactive filters. Use <b>Upload & Analyze</b> in the sidebar to analyze any CSV.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     try:

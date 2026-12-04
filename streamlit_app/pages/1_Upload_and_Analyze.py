@@ -27,10 +27,36 @@ except Exception:
     # set_page_config can only be called once per app run in some cases.
     pass
 
-st.title("Upload & Analyze")
-st.caption(
-    "Upload any CSV file for automatic exploratory data analysis, custom charts, "
-    "and AI-powered Q&A. Column names are detected automatically - no hardcoding."
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+    .stApp { background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%); }
+    .block-container { padding-top: 1.5rem; padding-bottom: 2rem; max-width: 1400px; }
+    .hero {
+        background: linear-gradient(135deg, #0f766e 0%, #2a9d8f 55%, #457b9d 100%);
+        color: white; padding: 1.5rem 1.8rem; border-radius: 18px; margin-bottom: 1rem;
+        box-shadow: 0 10px 30px rgba(15,118,110,0.12);
+    }
+    .hero h1 { margin: 0; font-size: 2rem; font-weight: 700; color: white; }
+    .hero p { margin: .45rem 0 0 0; opacity: .95; }
+    [data-testid="stMetric"] {
+        min-height: 110px; background: #fff; padding: 1rem; border-radius: 16px;
+        border: 1px solid #e8eef5; box-shadow: 0 4px 14px rgba(29,53,87,0.05);
+    }
+    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
+        background: #fff; border: 1px solid #e8eef5; border-radius: 16px;
+        box-shadow: 0 4px 14px rgba(29,53,87,0.04);
+    }
+    .stDownloadButton button, .stButton button { border-radius: 10px; font-weight: 600; }
+    </style>
+    <div class="hero">
+      <h1>Upload & Analyze</h1>
+      <p>Upload any CSV for automatic EDA, charts, insights, and AI-powered Q&A. Columns are detected automatically.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
