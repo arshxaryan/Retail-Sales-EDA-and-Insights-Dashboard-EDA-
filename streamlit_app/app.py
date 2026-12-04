@@ -285,33 +285,23 @@ def filter_data(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None:
-    """Apply consistent title, axis labels and a one-line insight."""
+    """Apply consistent title and axis styling; store the insight for below the chart."""
     layout: dict = {
-        "title": {"text": f"<b>{title}</b>", "font": {"size": 18, "color": "#F1F5F9", "family": "Inter"}},
+        "title": {"text": f"<b>{title}</b>", "font": {"size": 17, "color": "#F1F5F9", "family": "Inter"}},
         "paper_bgcolor": "rgba(0,0,0,0)",
         "plot_bgcolor": "#13243a",
         "font": {"family": "Inter", "color": "#D7E5F3"},
         "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
         "hoverlabel": {"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
         "colorway": ["#60a5fa", "#2dd4bf", "#fbbf24", "#a78bfa", "#f87171", "#34d399"],
-        "annotations": [
-            dict(
-                x=0.5,
-                y=-0.52,
-                xref="paper",
-                yref="paper",
-                text=f"<i>Insight: {insight}</i>",
-                showarrow=False,
-                font=dict(size=12, color="#B6C7DA"),
-            )
-        ],
-        "margin": dict(l=60, r=30, t=75, b=215),
+        "meta": {"insight": insight},
+        "margin": dict(l=45, r=20, t=65, b=70),
     }
     if x:
         layout["xaxis_title"] = x
         layout["xaxis"] = {
             **(fig.layout.xaxis.to_plotly_json() if fig.layout.xaxis else {}),
-            "title_standoff": 32,
+            "title_standoff": 14,
             "automargin": True,
             "gridcolor": "#2a3f5f",
             "linecolor": "#3a5270",
@@ -331,6 +321,24 @@ def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None
             "title": {"font": {"color": "#D7E5F3"}},
         }
     fig.update_layout(**layout)
+
+
+def show_chart(fig) -> None:
+    """Render a Plotly chart and place its insight in normal flow below the chart.
+
+    Keeping the caption outside the SVG prevents it from colliding with the
+    x-axis title when the dashboard is viewed on narrow laptop/mobile widths.
+    """
+    st.plotly_chart(fig, width="stretch")
+    insight = None
+    try:
+        meta = fig.layout.meta
+        if isinstance(meta, dict):
+            insight = meta.get("insight")
+    except Exception:
+        pass
+    if insight:
+        st.caption(f"Insight: {insight}")
 
 
 # ---------------------------------------------------------------------------
@@ -427,27 +435,19 @@ def main() -> None:
         ))
         peak = trend.loc[trend["Total Sales"].idxmax(), "Order Month"]
         fig.update_layout(
-            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 18, "color": "#F1F5F9", "family": "Inter"}},
+            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 17, "color": "#F1F5F9", "family": "Inter"}},
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="#13243a",
             font={"family": "Inter", "color": "#D7E5F3"},
             legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
             hoverlabel={"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
-            xaxis=dict(title="Order Month", title_standoff=32, automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
+            xaxis=dict(title="Order Month", title_standoff=14, automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
             yaxis=dict(title="Total Sales", automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
             yaxis2=dict(title="Total Profit", overlaying="y", side="right", automargin=True, gridcolor="#2a3f5f", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
-            margin=dict(l=60, r=60, t=75, b=215),
-            annotations=[dict(
-                x=0.5,
-                y=-0.52,
-                xref="paper",
-                yref="paper",
-                text=f"<i>Insight: {peak} is the strongest sales month in the filtered view.</i>",
-                showarrow=False,
-                font=dict(size=12, color="#B6C7DA"),
-            )],
+            margin=dict(l=55, r=55, t=65, b=70),
+            meta={"insight": f"{peak} is the strongest sales month in the filtered view."},
         )
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     with c2:
         category = group_summary(filtered, "Category")
@@ -461,7 +461,7 @@ def main() -> None:
             f"{top_cat} leads sales in the current filter.",
             "Category", "Amount",
         )
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     # ---- Row 2: region + segment ----
     c3, c4 = st.columns(2)
@@ -475,7 +475,7 @@ def main() -> None:
         chart_title(fig, "Profit by Region",
                     f"{best_region} is the most profitable region in this view.",
                     "Region", "Total Profit")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     with c4:
         segment = group_summary(filtered, "Segment")
@@ -485,7 +485,7 @@ def main() -> None:
         chart_title(fig, "Sales Share by Segment",
                     f"{top_seg} contributes the largest share of filtered sales.",
                     "Segment", "Share of sales")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     # ---- Row 3: discount + scatter ----
     st.subheader("Discounts and Profitability")
@@ -496,7 +496,7 @@ def main() -> None:
         chart_title(fig, "Discount Distribution by Category",
                     "Wider boxes mean more discount variation; watch categories with high medians.",
                     "Category", "Discount (0-1)")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     with c6:
         fig = px.scatter(
@@ -508,7 +508,7 @@ def main() -> None:
         chart_title(fig, "Discount vs Profit",
                     "Points below zero show loss-making orders; they often appear at higher discounts.",
                     "Discount (0-1)", "Profit")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     # ---- Row 4: top/bottom products + seasonality ----
     st.subheader("Products and Seasonality")
@@ -523,7 +523,7 @@ def main() -> None:
         chart_title(fig, "Top 10 Products by Sales",
                     f"{leader} is the top-selling product in the current view.",
                     "Total Sales", "Product")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     with c8:
         season = seasonality(filtered)
@@ -533,7 +533,7 @@ def main() -> None:
         chart_title(fig, "Seasonality: Average Sales by Month",
                     f"{peak_season} has the highest average sales per order line.",
                     "Month", "Average Sales per Order Line")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     # ---- Row 5: treemap + customer type ----
     c9, c10 = st.columns(2)
@@ -548,7 +548,7 @@ def main() -> None:
             chart_title(fig, "Product Treemap (Top 15 by Sales)",
                         "Larger rectangles sell more; redder colors indicate weaker profit.",
                         "Category / Product", "Total Sales")
-            st.plotly_chart(fig, width="stretch")
+            show_chart(fig)
 
     with c10:
         customers, customer_types = customer_summary(filtered)
@@ -560,7 +560,7 @@ def main() -> None:
         chart_title(fig, "Repeat vs One-Time Customers",
                     f"{repeat_count:,} customers placed more than one order.",
                     "Customer type", "Share of customers")
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
     # ---- Data table and download ----
     st.subheader("Filtered data")
