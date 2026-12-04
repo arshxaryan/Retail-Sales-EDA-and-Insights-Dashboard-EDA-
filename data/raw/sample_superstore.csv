@@ -1,0 +1,25 @@
+Order ID,Order Date,Ship Date,Customer,Segment,Region,State,Category,Sub-Category,Product,Sales,Quantity,Discount,Profit
+CA-2024-0001,2024-01-05,2024-01-09,Alice Brown,Consumer,West,California,Technology,Phones,iPhone Case,240.00,2,0.00,48.00
+CA-2024-0002,2024-01-15,2024-01-20,Bob Smith,Corporate,East,New York,Office Supplies,Binders,Binder Pack,120.50,5,0.20,-12.30
+CA-2024-0003,2024-02-03,2024-02-07,Carol Lee,Consumer,South,Texas,Furniture,Chairs,Office Chair,350.00,1,0.10,35.00
+CA-2024-0004,2024-02-18,2024-02-22,Alice Brown,Consumer,West,California,Technology,Accessories,USB Cable,25.99,3,0.00,6.50
+CA-2024-0005,2024-03-01,2024-03-06,David Kim,Home Office,Central,Illinois,Office Supplies,Paper,Printer Paper,89.90,4,0.00,18.00
+CA-2024-0006,2024-03-12,2024-03-15,Eva Green,Corporate,East,New York,Technology,Phones,Phone Stand,45.00,2,0.30,-8.00
+CA-2024-0007,2024-04-05,2024-04-10,Bob Smith,Corporate,East,New York,Furniture,Tables,Desk Table,560.00,1,0.15,42.00
+CA-2024-0008,2024-04-20,2024-04-25,Frank White,Consumer,South,Florida,Office Supplies,Art,Markers Set,32.00,6,0.00,9.60
+CA-2024-0009,2024-05-03,2024-05-08,Grace Hall,Home Office,West,Washington,Technology,Laptops,Laptop Sleeve,79.99,1,0.00,20.00
+CA-2024-0010,2024-05-22,2024-05-27,Carol Lee,Consumer,South,Texas,Office Supplies,Binders,Binder Pack,60.25,2,0.20,-5.00
+CA-2024-0011,2024-06-10,2024-06-14,Henry Young,Corporate,Central,Illinois,Furniture,Chairs,Office Chair,700.00,2,0.10,70.00
+CA-2024-0012,2024-06-18,2024-06-23,Alice Brown,Consumer,West,California,Office Supplies,Paper,Printer Paper,44.95,2,0.00,9.00
+CA-2024-0013,2024-07-04,2024-07-09,David Kim,Home Office,Central,Illinois,Technology,Accessories,Mouse Pad,19.99,5,0.00,7.50
+CA-2024-0014,2024-07-19,2024-07-24,Irene Fox,Consumer,East,Massachusetts,Furniture,Bookcases,Small Bookcase,430.00,1,0.20,-25.00
+CA-2024-0015,2024-08-02,2024-08-06,Bob Smith,Corporate,East,New York,Technology,Phones,Charging Cable,29.99,4,0.00,10.00
+CA-2024-0016,2024-08-15,2024-08-20,Grace Hall,Home Office,West,Washington,Office Supplies,Storage,Storage Box,55.00,3,0.10,8.25
+CA-2024-0017,2024-09-01,2024-09-05,Frank White,Consumer,South,Florida,Technology,Accessories,Keyboard,120.00,1,0.00,30.00
+CA-2024-0018,2024-09-21,2024-09-26,Eva Green,Corporate,East,New York,Furniture,Tables,Desk Table,560.00,1,0.30,-60.00
+CA-2024-0019,2024-10-08,2024-10-13,Carol Lee,Consumer,South,Texas,Technology,Phones,iPhone Case,120.00,1,0.00,24.00
+CA-2024-0020,2024-10-25,2024-10-30,Henry Young,Corporate,Central,Illinois,Office Supplies,Art,Markers Set,16.00,3,0.00,4.80
+CA-2024-0021,2024-11-11,2024-11-16,Alice Brown,Consumer,West,California,Furniture,Chairs,Office Chair,350.00,1,0.00,70.00
+CA-2024-0022,2024-11-28,2024-12-03,David Kim,Home Office,Central,Illinois,Technology,Laptops,Laptop Sleeve,159.98,2,0.10,24.00
+CA-2024-0023,2024-12-05,2024-12-10,Irene Fox,Consumer,East,Massachusetts,Office Supplies,Binders,Binder Pack,180.75,3,0.20,-18.00
+CA-2024-0024,2024-12-20,2024-12-24,Grace Hall,Home Office,West,Washington,Furniture,Bookcases,Small Bookcase,430.00,1,0.00,86.00
