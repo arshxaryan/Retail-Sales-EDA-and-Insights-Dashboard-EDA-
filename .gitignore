@@ -30,3 +30,6 @@ data/processed/*.csv
 !data/processed/.gitkeep
 !outputs/figures/.gitkeep
 !outputs/.gitkeep
+
+# Local archive
+project_files.zip

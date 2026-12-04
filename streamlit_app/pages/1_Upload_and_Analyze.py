@@ -295,12 +295,25 @@ def is_code_safe(code: str) -> tuple[bool, str]:
 
 def ask_llm(question: str, df: pd.DataFrame, types: dict[str, list[str]]) -> dict[str, Any]:
     """Ask the configured LLM to generate pandas code for a question."""
-    provider = str(st.secrets.get("LLM_PROVIDER", "gemini")).lower()
-    api_key = str(st.secrets.get("LLM_API_KEY", "")).strip()
-    model = str(st.secrets.get("LLM_MODEL", "")).strip()
+    import os
+
+    def _secret(name: str, default: str = "") -> str:
+        # Prefer Streamlit secrets (local/.streamlit/secrets.toml or Cloud secrets),
+        # then fall back to environment variables (Render/Railway/etc.).
+        try:
+            val = st.secrets.get(name, "")
+        except Exception:
+            val = ""
+        if not val:
+            val = os.getenv(name, default)
+        return str(val).strip()
+
+    provider = _secret("LLM_PROVIDER", "gemini").lower()
+    api_key = _secret("LLM_API_KEY", "")
+    model = _secret("LLM_MODEL", "")
 
     if not api_key:
-        return {"error": "No API key found. Add `LLM_API_KEY` to `.streamlit/secrets.toml`."}
+        return {"error": "No API key found. Add `LLM_API_KEY` to `.streamlit/secrets.toml` (local) or as an environment variable (Render)."}
 
     # Build a compact schema description (no raw data sent beyond schema/sample stats).
     schema_lines = []
@@ -626,7 +639,7 @@ for i, insight in enumerate(insights, start=1):
 st.subheader("7. Ask Questions (Q&A)")
 st.caption(
     "Ask a question in plain English. The app uses the configured LLM API to generate pandas code, "
-    "runs it safely, and shows the result. API key is read from `.streamlit/secrets.toml`."
+    "runs it safely, and shows the result. API key is read from secrets/environment variables (never hardcoded)."
 )
 
 question = st.text_input("Your question", placeholder="e.g. Which category has the highest sales?")
