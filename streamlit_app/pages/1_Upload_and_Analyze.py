@@ -43,14 +43,27 @@ st.markdown(
     .hero p { margin: .55rem 0 0 0; opacity: .96; color: #eaf4ff !important; }
     .hero-badge { display:inline-block; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:0.28rem 0.7rem; border-radius:999px; font-size:0.78rem; font-weight:600; margin-bottom:0.8rem; }
 
-    /* Sidebar visibility fix */
-    section[data-testid="stSidebar"] { background:#ffffff !important; border-right:1px solid #e5eaf1; }
-    section[data-testid="stSidebar"] * { color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; }
-    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color:#475569 !important; -webkit-text-fill-color:#475569 !important; }
+    /* Sidebar dark blue theme + visibility */
+    section[data-testid="stSidebar"] { background: linear-gradient(180deg, #163a5f 0%, #1e4f7a 100%) !important; border-right:1px solid #274c6d; }
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] div, section[data-testid="stSidebar"] small,
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+    section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] * { color:#F1F5F9 !important; -webkit-text-fill-color:#F1F5F9 !important; }
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color:#CBD5E1 !important; -webkit-text-fill-color:#CBD5E1 !important; }
     section[data-testid="stSidebar"] [data-baseweb="select"] > div,
-    section[data-testid="stSidebar"] [data-baseweb="input"] > div { background:#fff !important; border:1px solid #d7e2ee !important; border-radius:12px !important; }
+    section[data-testid="stSidebar"] [data-baseweb="input"] > div,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] > div { background:#fff !important; border:1px solid #c7d7ea !important; border-radius:12px !important; }
+    section[data-testid="stSidebar"] [data-baseweb="select"] *,
+    section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] textarea { color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; }
+    section[data-testid="stSidebar"] [data-baseweb="tag"] { background:#dbeafe !important; }
+    section[data-testid="stSidebar"] [data-baseweb="tag"] span { color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; }
+    section[data-testid="stSidebar"] svg { fill:#E2E8F0 !important; color:#E2E8F0 !important; }
+    section[data-testid="stSidebar"] [data-baseweb="select"] svg,
+    section[data-testid="stSidebar"] [data-baseweb="input"] svg,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] svg { fill:#475569 !important; color:#475569 !important; }
     div[data-baseweb="popover"], div[data-baseweb="menu"], ul[role="listbox"] { background:#fff !important; }
-    li[role="option"], li[role="option"] * { color:#1E293B !important; background:#fff !important; }
+    li[role="option"], li[role="option"] * { color:#1E293B !important; background:#fff !important; -webkit-text-fill-color:#1E293B !important; }
 
     [data-testid="stMetric"] {
         min-height: 120px; background: #fff; padding: 1rem 1.1rem; border-radius: 18px;

@@ -96,21 +96,21 @@ st.markdown(
         margin-bottom: 0.8rem;
     }
 
-    /* ---------- SIDEBAR (HIGH PRIORITY VISIBILITY FIX) ---------- */
+    /* ---------- SIDEBAR (DARK BLUE THEME, HIGH VISIBILITY) ---------- */
     section[data-testid="stSidebar"] {
-        background: #ffffff !important;
-        border-right: 1px solid #e5eaf1;
-        box-shadow: 2px 0 18px rgba(15, 23, 42, 0.03);
+        background: linear-gradient(180deg, #163a5f 0%, #1e4f7a 100%) !important;
+        border-right: 1px solid #274c6d;
+        box-shadow: 2px 0 18px rgba(15, 23, 42, 0.08);
     }
     section[data-testid="stSidebar"] > div {
-        background: #ffffff !important;
+        background: transparent !important;
     }
     section[data-testid="stSidebar"] .block-container {
         padding-top: 1.2rem;
         padding-left: 1rem;
         padding-right: 1rem;
     }
-    /* Force readable text in sidebar */
+    /* Readable light text on dark blue sidebar */
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3,
@@ -123,18 +123,21 @@ st.markdown(
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
     section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] label,
     section[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
-        color: #1E293B !important;
+        color: #F1F5F9 !important;
     }
     section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
     section[data-testid="stSidebar"] .stCaption,
     section[data-testid="stSidebar"] [data-testid="stMetricLabel"] p {
-        color: #475569 !important;
+        color: #CBD5E1 !important;
     }
     section[data-testid="stSidebar"] [data-testid="stMetricValue"] {
-        color: #0f766e !important;
+        color: #5eead4 !important;
         font-weight: 700 !important;
     }
-    /* Inputs */
+    section[data-testid="stSidebar"] hr {
+        border-color: rgba(255,255,255,0.18) !important;
+    }
+    /* Inputs stay white for readability, text dark */
     section[data-testid="stSidebar"] input,
     section[data-testid="stSidebar"] textarea {
         color: #1E293B !important;
@@ -145,9 +148,10 @@ st.markdown(
     section[data-testid="stSidebar"] [data-baseweb="input"] > div,
     section[data-testid="stSidebar"] [data-baseweb="base-input"] > div {
         background: #ffffff !important;
-        border: 1px solid #d7e2ee !important;
+        border: 1px solid #c7d7ea !important;
         border-radius: 12px !important;
         color: #1E293B !important;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.06);
     }
     section[data-testid="stSidebar"] [data-baseweb="select"] * {
         color: #1E293B !important;
@@ -157,7 +161,7 @@ st.markdown(
         color: #1E293B !important;
     }
     section[data-testid="stSidebar"] [data-baseweb="tag"] {
-        background: #e6f4ff !important;
+        background: #dbeafe !important;
         color: #1E293B !important;
         border-radius: 8px !important;
     }
@@ -165,8 +169,23 @@ st.markdown(
         color: #1E293B !important;
     }
     section[data-testid="stSidebar"] svg {
+        fill: #E2E8F0 !important;
+        color: #E2E8F0 !important;
+    }
+    /* Keep icons dark inside white input controls */
+    section[data-testid="stSidebar"] [data-baseweb="select"] svg,
+    section[data-testid="stSidebar"] [data-baseweb="input"] svg,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] svg {
         fill: #475569 !important;
         color: #475569 !important;
+    }
+    /* Sidebar nav links */
+    section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a,
+    section[data-testid="stSidebar"] [data-testid="stSidebarNav"] span {
+        color: #F1F5F9 !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover {
+        background: rgba(255,255,255,0.08) !important;
     }
     section[data-testid="stSidebar"] [data-testid="stDateInput"] input {
         color: #1E293B !important;
