@@ -114,6 +114,96 @@ st.markdown(
     section[data-testid="stSidebar"] [data-baseweb="select"] svg,
     section[data-testid="stSidebar"] [data-baseweb="input"] svg,
     section[data-testid="stSidebar"] [data-baseweb="base-input"] svg { fill: #475569 !important; color: #475569 !important; }
+
+    /* ---------- SIDEBAR MULTISELECT (Region / Category / Segment) ---------- */
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [role="group"] {
+        background: #13243a !important;
+        border: 1px solid #35506f !important;
+        border-radius: 12px !important;
+        padding: 5px 7px !important;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [role="group"]:focus-within {
+        border-color: #60a5fa !important;
+        box-shadow: 0 0 0 3px rgba(96,165,250,0.18);
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-testid="stMultiSelectTagsContainer"] {
+        background: transparent !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] input {
+        background: transparent !important;
+        color: #F1F5F9 !important;
+        -webkit-text-fill-color: #F1F5F9 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        min-width: 44px !important;
+        flex: 1 1 44px !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] input::placeholder {
+        color: #8FA6BF !important;
+        -webkit-text-fill-color: #8FA6BF !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-tag] {
+        background: rgba(96,165,250,0.16) !important;
+        border: 1px solid #3a6f9e !important;
+        border-radius: 8px !important;
+        color: #E5EEF7 !important;
+        padding: 3px 6px !important;
+        margin: 0 !important;
+        height: 26px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-tag] span {
+        color: #E5EEF7 !important;
+        -webkit-text-fill-color: #E5EEF7 !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-tag] button {
+        color: #C8D8EA !important;
+        background: transparent !important;
+        border: 0 !important;
+        margin-left: 3px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        cursor: pointer;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-tag] button:hover {
+        color: #ffffff !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-tag] svg {
+        fill: currentColor !important;
+        color: currentColor !important;
+        width: 8px !important;
+        height: 8px !important;
+    }
+    /* Multiselect dropdown is portaled to <body>, so style it globally */
+    [data-testid="stMultiSelectDropdown"] {
+        background: #13243a !important;
+        border: 1px solid #35506f !important;
+        border-radius: 12px !important;
+        box-shadow: 0 16px 34px rgba(0,0,0,0.45) !important;
+    }
+    [data-testid="stMultiSelectDropdown"] [role="option"],
+    [data-testid="stMultiSelectDropdown"] [role="option"] * {
+        background: transparent !important;
+        color: #E5EEF7 !important;
+        -webkit-text-fill-color: #E5EEF7 !important;
+    }
+    [data-testid="stMultiSelectDropdown"] [role="option"]:hover,
+    [data-testid="stMultiSelectDropdown"] [role="option"][aria-selected="true"] {
+        background: #1d3550 !important;
+        color: #ffffff !important;
+    }
     section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover { background: rgba(255,255,255,0.08) !important; }
 
     /* Dropdown/menu popover readability */
