@@ -46,81 +46,265 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html, body, [class*="css"], .stMarkdown, .stText, p, label, span, div {
+        font-family: 'Inter', sans-serif;
+    }
     .stApp {
-        background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+        background: linear-gradient(180deg, #f8fafc 0%, #eef4f8 100%);
+        color: #1E293B;
     }
-    .block-container { padding-top: 1.5rem; padding-bottom: 2rem; max-width: 1400px; }
-    /* Hero */
+    .block-container {
+        padding-top: 1.2rem;
+        padding-bottom: 2rem;
+        max-width: 1500px;
+    }
+
+    /* ---------- HERO ---------- */
     .hero {
-        background: linear-gradient(135deg, #1d3557 0%, #457b9d 60%, #2a9d8f 100%);
-        color: white;
-        padding: 1.6rem 1.8rem;
-        border-radius: 18px;
-        margin-bottom: 1rem;
-        box-shadow: 0 10px 30px rgba(29,53,87,0.12);
+        background: linear-gradient(120deg, #163a5f 0%, #2563a8 45%, #14a3a1 100%);
+        color: #ffffff;
+        padding: 1.8rem 2rem;
+        border-radius: 22px;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 14px 36px rgba(22, 58, 95, 0.18);
+        border: 1px solid rgba(255,255,255,0.12);
     }
-    .hero h1 { margin: 0; font-size: 2rem; font-weight: 700; color: white; }
-    .hero p { margin: .45rem 0 0 0; opacity: .92; font-size: 0.98rem; }
-    /* KPI cards */
-    [data-testid="stMetric"] {
-        min-height: 120px;
-        background: #ffffff;
-        padding: 1rem 1rem 0.8rem 1rem;
-        border-radius: 16px;
-        border: 1px solid #e8eef5;
-        box-shadow: 0 4px 14px rgba(29,53,87,0.05);
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
+    .hero h1 {
+        margin: 0;
+        font-size: 2.05rem;
+        font-weight: 800;
+        color: #ffffff !important;
+        letter-spacing: -0.02em;
     }
-    [data-testid="stMetricLabel"] {
-        min-height: 2.5rem;
-        display: flex;
-        align-items: flex-end;
+    .hero p {
+        margin: .55rem 0 0 0;
+        opacity: .96;
+        font-size: 1rem;
+        color: #eaf4ff !important;
+        max-width: 900px;
+    }
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #fff;
+        padding: 0.28rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
         font-weight: 600;
-        color: #5c6b7a;
+        margin-bottom: 0.8rem;
     }
-    [data-testid="stMetricValue"] {
-        line-height: 1.2;
-        color: #1d3557;
-        font-weight: 700;
-    }
-    /* Sidebar */
+
+    /* ---------- SIDEBAR (HIGH PRIORITY VISIBILITY FIX) ---------- */
     section[data-testid="stSidebar"] {
-        background: #fbfcfe;
-        border-right: 1px solid #e9eef4;
+        background: #ffffff !important;
+        border-right: 1px solid #e5eaf1;
+        box-shadow: 2px 0 18px rgba(15, 23, 42, 0.03);
     }
-    section[data-testid="stSidebar"] .block-container { padding-top: 1.2rem; }
-    /* Headings */
-    h2, h3 { color: #1d3557 !important; letter-spacing: -0.02em; }
-    /* Plotly containers */
+    section[data-testid="stSidebar"] > div {
+        background: #ffffff !important;
+    }
+    section[data-testid="stSidebar"] .block-container {
+        padding-top: 1.2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    /* Force readable text in sidebar */
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] div,
+    section[data-testid="stSidebar"] small,
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] label,
+    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
+        color: #1E293B !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
+    section[data-testid="stSidebar"] .stCaption,
+    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] p {
+        color: #475569 !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMetricValue"] {
+        color: #0f766e !important;
+        font-weight: 700 !important;
+    }
+    /* Inputs */
+    section[data-testid="stSidebar"] input,
+    section[data-testid="stSidebar"] textarea {
+        color: #1E293B !important;
+        -webkit-text-fill-color: #1E293B !important;
+        background: #ffffff !important;
+    }
+    section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+    section[data-testid="stSidebar"] [data-baseweb="input"] > div,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] > div {
+        background: #ffffff !important;
+        border: 1px solid #d7e2ee !important;
+        border-radius: 12px !important;
+        color: #1E293B !important;
+    }
+    section[data-testid="stSidebar"] [data-baseweb="select"] * {
+        color: #1E293B !important;
+        -webkit-text-fill-color: #1E293B !important;
+    }
+    section[data-testid="stSidebar"] [data-baseweb="select"] span {
+        color: #1E293B !important;
+    }
+    section[data-testid="stSidebar"] [data-baseweb="tag"] {
+        background: #e6f4ff !important;
+        color: #1E293B !important;
+        border-radius: 8px !important;
+    }
+    section[data-testid="stSidebar"] [data-baseweb="tag"] span {
+        color: #1E293B !important;
+    }
+    section[data-testid="stSidebar"] svg {
+        fill: #475569 !important;
+        color: #475569 !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stDateInput"] input {
+        color: #1E293B !important;
+    }
+
+    /* Dropdown/menu popover readability */
+    div[data-baseweb="popover"], div[data-baseweb="menu"], ul[role="listbox"] {
+        background: #ffffff !important;
+        color: #1E293B !important;
+        border: 1px solid #dbe5f0 !important;
+    }
+    li[role="option"], li[role="option"] * {
+        color: #1E293B !important;
+        background: #ffffff !important;
+    }
+    li[role="option"]:hover, li[role="option"][aria-selected="true"] {
+        background: #eff6ff !important;
+        color: #0f172a !important;
+    }
+
+    /* ---------- KPI CARDS ---------- */
+    .kpi-grid { margin-top: .25rem; margin-bottom: .25rem; }
+    .kpi-card {
+        background: #ffffff;
+        border: 1px solid #e7edf4;
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        min-height: 128px;
+        position: relative;
+        overflow: hidden;
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .kpi-label { color: #64748b; font-size: .86rem; font-weight: 600; margin-bottom: .45rem; }
+    .kpi-value { color: #0f172a; font-size: 1.85rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .kpi-icon {
+        width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+        font-size: 1.15rem; font-weight: 700;
+    }
+    .kpi-note { margin-top: .55rem; color: #64748b; font-size: .78rem; }
+    .kpi-blue .kpi-icon { background: #e8f1ff; color: #2563eb; }
+    .kpi-green .kpi-icon { background: #eafaf3; color: #059669; }
+    .kpi-teal .kpi-icon { background: #e8fbf8; color: #0f766e; }
+    .kpi-amber .kpi-icon { background: #fff7e6; color: #d97706; }
+    .kpi-violet .kpi-icon { background: #f3efff; color: #7c3aed; }
+    .kpi-accent {
+        position: absolute; right: -20px; top: -20px; width: 90px; height: 90px; border-radius: 50%; opacity: .45;
+    }
+    .kpi-blue .kpi-accent { background: #dbeafe; }
+    .kpi-green .kpi-accent { background: #d1fae5; }
+    .kpi-teal .kpi-accent { background: #ccfbf1; }
+    .kpi-amber .kpi-accent { background: #fef3c7; }
+    .kpi-violet .kpi-accent { background: #ede9fe; }
+
+    /* ---------- CHARTS / CONTAINERS ---------- */
     [data-testid="stPlotlyChart"] {
         background: #ffffff;
-        border: 1px solid #e8eef5;
-        border-radius: 16px;
-        padding: 0.5rem;
-        box-shadow: 0 4px 14px rgba(29,53,87,0.04);
+        border: 1px solid #e7edf4;
+        border-radius: 18px;
+        padding: 0.6rem;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        overflow: hidden;
     }
-    /* Buttons / download */
+    [data-testid="stPlotlyChart"]:hover {
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    [data-testid="stDataFrame"] {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #e7edf4;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        background: #fff;
+    }
+
+    /* ---------- TYPOGRAPHY / SECTIONS ---------- */
+    h2, h3 {
+        color: #163a5f !important;
+        letter-spacing: -0.02em;
+        font-weight: 800 !important;
+    }
+    .section-sub {
+        color: #64748b;
+        margin-top: -0.4rem;
+        margin-bottom: 0.8rem;
+        font-size: 0.95rem;
+    }
+    .stCaption, [data-testid="stCaptionContainer"] * {
+        color: #64748b !important;
+    }
+
+    /* ---------- BUTTONS ---------- */
     .stDownloadButton button, .stButton button {
-        border-radius: 10px;
-        border: 1px solid #d7e3ef;
-        font-weight: 600;
+        border-radius: 12px !important;
+        border: 1px solid #cfe0ef !important;
+        font-weight: 600 !important;
+        background: #ffffff !important;
+        color: #163a5f !important;
+        min-height: 44px;
+        box-shadow: 0 2px 8px rgba(15,23,42,0.03);
     }
     .stDownloadButton button:hover, .stButton button:hover {
-        border-color: #457b9d;
-        color: #1d3557;
+        border-color: #2563a8 !important;
+        color: #2563a8 !important;
+        background: #f8fbff !important;
     }
-    /* Dataframe */
-    [data-testid="stDataFrame"] {
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid #e8eef5;
+
+    /* ---------- EXPANDER / INFO ---------- */
+    details {
+        background: #ffffff;
+        border: 1px solid #e7edf4;
+        border-radius: 14px;
+        padding: 0.2rem 0.5rem;
     }
-    /* Small info text */
-    .small-note { color: #64748b; font-size: 0.9rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1100px) {
+        .kpi-value { font-size: 1.55rem; }
+    }
+    @media (max-width: 900px) {
+        .hero { padding: 1.3rem 1.1rem; border-radius: 16px; }
+        .hero h1 { font-size: 1.65rem; }
+        .block-container { padding-left: 0.8rem; padding-right: 0.8rem; }
+        [data-testid="stHorizontalBlock"] { gap: 0.75rem; }
+    }
+    @media (max-width: 640px) {
+        .hero h1 { font-size: 1.4rem; }
+        .hero p { font-size: 0.92rem; }
+        .kpi-card { min-height: 110px; }
+        .kpi-value { font-size: 1.45rem; }
+    }
+    /* Prevent overflow */
+    .main .block-container { overflow-x: hidden; }
+    [data-testid="stPlotlyChart"] > div { width: 100% !important; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -141,10 +325,10 @@ def get_data() -> tuple[pd.DataFrame, pd.DataFrame, str]:
 
 def filter_data(df: pd.DataFrame) -> pd.DataFrame:
     """Apply sidebar filters and return the filtered DataFrame."""
-    st.sidebar.header("Filters")
+    st.sidebar.markdown("### Filters")
     st.sidebar.caption(
-        "Filters apply to every KPI, chart and the download below. "
-        "If a filter is empty, all values are included."
+        "Refine the dashboard by date, region, category, and segment. "
+        "All KPIs and charts update instantly."
     )
 
     # Date range
@@ -179,6 +363,9 @@ def filter_data(df: pd.DataFrame) -> pd.DataFrame:
     ].copy()
 
     st.sidebar.markdown("---")
+    st.sidebar.markdown("### Upload & Analyze")
+    st.sidebar.caption("Need EDA for a different file? Open **Upload and Analyze** from the page menu above.")
+    st.sidebar.markdown("---")
     st.sidebar.metric("Rows after filters", f"{len(filtered):,}")
     st.sidebar.caption(f"Source: `{Path(get_data()[2]).name}`")
     return filtered
@@ -192,7 +379,13 @@ def filter_data(df: pd.DataFrame) -> pd.DataFrame:
 def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None:
     """Apply consistent title, axis labels and a one-line insight."""
     layout: dict = {
-        "title": f"<b>{title}</b>",
+        "title": {"text": f"<b>{title}</b>", "font": {"size": 18, "color": "#163a5f", "family": "Inter"}},
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "plot_bgcolor": "#fbfdff",
+        "font": {"family": "Inter", "color": "#334155"},
+        "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+        "hoverlabel": {"bgcolor": "#ffffff", "font_size": 12, "font_family": "Inter"},
+        "colorway": ["#2563a8", "#14a3a1", "#f59e0b", "#7c3aed", "#ef4444", "#0f766e"],
         "annotations": [
             dict(
                 x=0.5,
@@ -201,17 +394,30 @@ def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None
                 yref="paper",
                 text=f"<i>Insight: {insight}</i>",
                 showarrow=False,
-                font=dict(size=12),
+                font=dict(size=12, color="#64748b"),
             )
         ],
-        "margin": dict(l=60, r=30, t=70, b=215),
+        "margin": dict(l=60, r=30, t=75, b=215),
     }
     if x:
         layout["xaxis_title"] = x
-        layout["xaxis"] = {**(fig.layout.xaxis.to_plotly_json() if fig.layout.xaxis else {}), "title_standoff": 32, "automargin": True}
+        layout["xaxis"] = {
+            **(fig.layout.xaxis.to_plotly_json() if fig.layout.xaxis else {}),
+            "title_standoff": 32,
+            "automargin": True,
+            "gridcolor": "#edf2f7",
+            "linecolor": "#dbe5f0",
+            "zerolinecolor": "#e5eaf1",
+        }
     if y:
         layout["yaxis_title"] = y
-        layout["yaxis"] = {**(fig.layout.yaxis.to_plotly_json() if fig.layout.yaxis else {}), "automargin": True}
+        layout["yaxis"] = {
+            **(fig.layout.yaxis.to_plotly_json() if fig.layout.yaxis else {}),
+            "automargin": True,
+            "gridcolor": "#edf2f7",
+            "linecolor": "#dbe5f0",
+            "zerolinecolor": "#e5eaf1",
+        }
     fig.update_layout(**layout)
 
 
@@ -224,8 +430,9 @@ def main() -> None:
     st.markdown(
         """
         <div class="hero">
+          <div class="hero-badge">Business Analytics Dashboard</div>
           <h1>Retail Sales EDA and Insights Dashboard</h1>
-          <p>Explore sales, profit, customers, and trends with interactive filters. Use <b>Upload & Analyze</b> in the sidebar to analyze any CSV.</p>
+          <p>Track performance, uncover profit drivers, and explore trends with interactive filters. Open <b>Upload & Analyze</b> to run instant EDA on any CSV.</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -254,17 +461,37 @@ def main() -> None:
     # ---- KPI cards ----
     summary = build_summary(filtered)
     st.subheader("Key Performance Indicators")
-    k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Total Sales", f"{summary['Total Sales']:,.2f}")
-    k2.metric("Total Profit", f"{summary['Total Profit']:,.2f}")
-    k3.metric("Profit Margin", f"{summary['Profit Margin %']:.2f}%")
-    k4.metric("Orders", f"{summary['Number of Orders']:,}")
-    k5.metric("Avg Order Value", f"{summary['Average Order Value']:,.2f}")
+    st.markdown("<p class='section-sub'>A quick view of business performance for the selected filters.</p>", unsafe_allow_html=True)
 
-    st.caption(
-        f"Showing {len(filtered):,} order lines from {summary['Number of Orders']:,} orders "
-        f"({summary['Unique Customers']:,} customers). Raw rows: {len(raw):,}; "
-        f"clean rows: {len(clean):,}."
+    kpis = [
+        ("Total Sales", f"{summary['Total Sales']:,.2f}", "$", "Revenue from filtered orders", "kpi-blue"),
+        ("Total Profit", f"{summary['Total Profit']:,.2f}", "P", "Profit after costs", "kpi-green"),
+        ("Profit Margin", f"{summary['Profit Margin %']:.2f}%", "%", "Profit as share of sales", "kpi-teal"),
+        ("Orders", f"{summary['Number of Orders']:,}", "#", "Unique orders in view", "kpi-amber"),
+        ("Avg Order Value", f"{summary['Average Order Value']:,.2f}", "A", "Average sales per order", "kpi-violet"),
+    ]
+    cols = st.columns(5)
+    for col, (label, value, icon, note, tone) in zip(cols, kpis):
+        col.markdown(
+            f"""
+            <div class="kpi-card {tone}">
+              <div class="kpi-accent"></div>
+              <div class="kpi-top">
+                <div>
+                  <div class="kpi-label">{label}</div>
+                  <div class="kpi-value">{value}</div>
+                </div>
+                <div class="kpi-icon">{icon}</div>
+              </div>
+              <div class="kpi-note">{note}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        f"<p class='section-sub' style='margin-top:0.85rem;'>Showing <b>{len(filtered):,}</b> order lines from <b>{summary['Number of Orders']:,}</b> orders (<b>{summary['Unique Customers']:,}</b> customers). Raw rows: {len(raw):,}; clean rows: {len(clean):,}.</p>",
+        unsafe_allow_html=True,
     )
     st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
@@ -286,11 +513,16 @@ def main() -> None:
         ))
         peak = trend.loc[trend["Total Sales"].idxmax(), "Order Month"]
         fig.update_layout(
-            title="<b>Monthly Sales and Profit Trend</b>",
-            xaxis=dict(title="Order Month", title_standoff=32, automargin=True),
-            yaxis=dict(title="Total Sales", automargin=True),
-            yaxis2=dict(title="Total Profit", overlaying="y", side="right", automargin=True),
-            margin=dict(l=60, r=60, t=70, b=215),
+            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 18, "color": "#163a5f", "family": "Inter"}},
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="#fbfdff",
+            font={"family": "Inter", "color": "#334155"},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+            hoverlabel={"bgcolor": "#ffffff", "font_size": 12, "font_family": "Inter"},
+            xaxis=dict(title="Order Month", title_standoff=32, automargin=True, gridcolor="#edf2f7", linecolor="#dbe5f0"),
+            yaxis=dict(title="Total Sales", automargin=True, gridcolor="#edf2f7", linecolor="#dbe5f0"),
+            yaxis2=dict(title="Total Profit", overlaying="y", side="right", automargin=True, gridcolor="#edf2f7"),
+            margin=dict(l=60, r=60, t=75, b=215),
             annotations=[dict(
                 x=0.5,
                 y=-0.52,
@@ -298,7 +530,7 @@ def main() -> None:
                 yref="paper",
                 text=f"<i>Insight: {peak} is the strongest sales month in the filtered view.</i>",
                 showarrow=False,
-                font=dict(size=12),
+                font=dict(size=12, color="#64748b"),
             )],
         )
         st.plotly_chart(fig, width="stretch")

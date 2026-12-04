@@ -30,28 +30,50 @@ except Exception:
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    .stApp { background: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%); }
-    .block-container { padding-top: 1.5rem; padding-bottom: 2rem; max-width: 1400px; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html, body, [class*="css"], .stMarkdown, p, label, span, div { font-family: 'Inter', sans-serif; }
+    .stApp { background: linear-gradient(180deg, #f8fafc 0%, #eef4f8 100%); color: #1E293B; }
+    .block-container { padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px; }
     .hero {
-        background: linear-gradient(135deg, #0f766e 0%, #2a9d8f 55%, #457b9d 100%);
-        color: white; padding: 1.5rem 1.8rem; border-radius: 18px; margin-bottom: 1rem;
-        box-shadow: 0 10px 30px rgba(15,118,110,0.12);
+        background: linear-gradient(120deg, #0f766e 0%, #2a9d8f 45%, #2563a8 100%);
+        color: white; padding: 1.8rem 2rem; border-radius: 22px; margin-bottom: 1.2rem;
+        box-shadow: 0 14px 36px rgba(15,118,110,0.16);
     }
-    .hero h1 { margin: 0; font-size: 2rem; font-weight: 700; color: white; }
-    .hero p { margin: .45rem 0 0 0; opacity: .95; }
+    .hero h1 { margin: 0; font-size: 2.05rem; font-weight: 800; color: #fff !important; }
+    .hero p { margin: .55rem 0 0 0; opacity: .96; color: #eaf4ff !important; }
+    .hero-badge { display:inline-block; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:0.28rem 0.7rem; border-radius:999px; font-size:0.78rem; font-weight:600; margin-bottom:0.8rem; }
+
+    /* Sidebar visibility fix */
+    section[data-testid="stSidebar"] { background:#ffffff !important; border-right:1px solid #e5eaf1; }
+    section[data-testid="stSidebar"] * { color:#1E293B !important; -webkit-text-fill-color:#1E293B !important; }
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color:#475569 !important; -webkit-text-fill-color:#475569 !important; }
+    section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+    section[data-testid="stSidebar"] [data-baseweb="input"] > div { background:#fff !important; border:1px solid #d7e2ee !important; border-radius:12px !important; }
+    div[data-baseweb="popover"], div[data-baseweb="menu"], ul[role="listbox"] { background:#fff !important; }
+    li[role="option"], li[role="option"] * { color:#1E293B !important; background:#fff !important; }
+
     [data-testid="stMetric"] {
-        min-height: 110px; background: #fff; padding: 1rem; border-radius: 16px;
-        border: 1px solid #e8eef5; box-shadow: 0 4px 14px rgba(29,53,87,0.05);
+        min-height: 120px; background: #fff; padding: 1rem 1.1rem; border-radius: 18px;
+        border: 1px solid #e7edf4; box-shadow: 0 8px 24px rgba(15,23,42,0.05);
     }
-    [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
-        background: #fff; border: 1px solid #e8eef5; border-radius: 16px;
-        box-shadow: 0 4px 14px rgba(29,53,87,0.04);
+    [data-testid="stMetricLabel"] p { color:#64748b !important; font-weight:600 !important; }
+    [data-testid="stMetricValue"] { color:#0f172a !important; font-weight:800 !important; }
+    [data-testid="stPlotlyChart"] {
+        background: #fff; border: 1px solid #e7edf4; border-radius: 18px; padding: 0.6rem;
+        box-shadow: 0 8px 24px rgba(15,23,42,0.05);
     }
-    .stDownloadButton button, .stButton button { border-radius: 10px; font-weight: 600; }
+    [data-testid="stDataFrame"] { border-radius: 14px; overflow: hidden; border: 1px solid #e7edf4; background:#fff; }
+    .stDownloadButton button, .stButton button {
+        border-radius: 12px !important; border: 1px solid #cfe0ef !important; font-weight: 600 !important;
+        background: #ffffff !important; color: #163a5f !important; min-height: 44px;
+    }
+    .stDownloadButton button:hover, .stButton button:hover { border-color:#2563a8 !important; color:#2563a8 !important; }
+    h2, h3 { color: #163a5f !important; font-weight: 800 !important; letter-spacing: -0.02em; }
+    .stCaption, [data-testid="stCaptionContainer"] * { color:#64748b !important; }
+    @media (max-width: 900px) { .hero { padding: 1.3rem 1.1rem; } .hero h1 { font-size: 1.6rem; } }
     </style>
     <div class="hero">
+      <div class="hero-badge">AI-Powered Data Analysis</div>
       <h1>Upload & Analyze</h1>
       <p>Upload any CSV for automatic EDA, charts, insights, and AI-powered Q&A. Columns are detected automatically.</p>
     </div>
@@ -162,6 +184,26 @@ def coerce_dates(df: pd.DataFrame, date_cols: list[str]) -> pd.DataFrame:
         if not pd.api.types.is_datetime64_any_dtype(out[col]):
             out[col] = pd.to_datetime(out[col], errors="coerce")
     return out
+
+
+def style_fig(fig):
+    """Apply consistent premium styling to Plotly figures."""
+    try:
+        fig.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="#fbfdff",
+            font={"family": "Inter", "color": "#334155"},
+            title_font={"size": 18, "color": "#163a5f", "family": "Inter"},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+            hoverlabel={"bgcolor": "#ffffff", "font_size": 12, "font_family": "Inter"},
+            margin=dict(l=50, r=30, t=70, b=60),
+            colorway=["#2563a8", "#14a3a1", "#f59e0b", "#7c3aed", "#ef4444", "#0f766e"],
+        )
+        fig.update_xaxes(gridcolor="#edf2f7", linecolor="#dbe5f0", automargin=True)
+        fig.update_yaxes(gridcolor="#edf2f7", linecolor="#dbe5f0", automargin=True)
+    except Exception:
+        pass
+    return fig
 
 
 # ---------------------------------------------------------------------------
@@ -571,7 +613,7 @@ with left:
     if types["numeric"]:
         num_col = st.selectbox("Numeric column for histogram", types["numeric"], key="hist_col")
         fig = px.histogram(df_typed, x=num_col, nbins=30, title=f"Distribution of {num_col}")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(style_fig(fig), width="stretch")
     else:
         st.info("No numeric columns for histograms.")
 
@@ -583,7 +625,7 @@ with right:
         counts = df_typed[cat_col].astype(str).value_counts().head(top_n).reset_index()
         counts.columns = [cat_col, "Count"]
         fig = px.bar(counts, x=cat_col, y="Count", title=f"Top {top_n} values in {cat_col}")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(style_fig(fig), width="stretch")
     else:
         st.info("No categorical columns for bar charts.")
 
@@ -591,7 +633,7 @@ st.markdown("**Correlation heatmap**")
 if len(types["numeric"]) >= 2:
     corr = df_typed[types["numeric"]].corr(numeric_only=True)
     fig = px.imshow(corr, text_auto=".2f", aspect="auto", title="Correlation heatmap (numeric columns)")
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(style_fig(fig), width="stretch")
 else:
     st.info("Need at least 2 numeric columns for a correlation heatmap.")
 
@@ -607,7 +649,7 @@ if types["date"]:
         trend_df["Period"] = trend_df[dcol].dt.to_period("M").astype(str)
         agg = trend_df.groupby("Period", as_index=False)[ycol].sum()
         fig = px.line(agg, x="Period", y=ycol, markers=True, title=f"{ycol} trend over time ({dcol})")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(style_fig(fig), width="stretch")
     else:
         st.info("A date column exists, but no numeric column was found for a trend.")
 else:
@@ -651,7 +693,7 @@ if all_cols:
                 fig = px.box(df_typed, y=x_axis, title=f"Box plot of {x_axis}")
 
         if fig is not None:
-            st.plotly_chart(fig, width="stretch")
+            st.plotly_chart(style_fig(fig), width="stretch")
     except Exception as exc:  # noqa: BLE001
         st.error(f"Could not build chart: {exc}")
 
@@ -698,7 +740,7 @@ if ask_btn and question.strip():
             elif isinstance(result, pd.Series):
                 st.dataframe(result.reset_index(), width="stretch")
             elif hasattr(result, "to_dict") and hasattr(result, "update_layout"):
-                st.plotly_chart(result, width="stretch")
+                st.plotly_chart(style_fig(result), width="stretch")
             else:
                 st.write(result)
 
