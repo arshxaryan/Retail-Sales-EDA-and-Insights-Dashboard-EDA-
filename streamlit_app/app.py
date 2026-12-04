@@ -54,7 +54,7 @@ st.markdown(
         background: radial-gradient(circle at top, #16263d 0%, #0f172a 45%, #0b1220 100%);
         color: #E5EEF7;
     }
-    .block-container { padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px; }
+    .block-container { padding-top: 4.5rem; padding-bottom: 2rem; max-width: 1500px; }
 
     /* ---------- HERO ---------- */
     .hero {

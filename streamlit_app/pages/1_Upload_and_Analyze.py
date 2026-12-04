@@ -33,7 +33,7 @@ st.markdown(
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     html, body, [class*="css"], .stMarkdown, p, label, span, div { font-family: 'Inter', sans-serif; }
     .stApp { background: radial-gradient(circle at top, #16263d 0%, #0f172a 45%, #0b1220 100%); color: #E5EEF7; }
-    .block-container { padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px; }
+    .block-container { padding-top: 4.5rem; padding-bottom: 2rem; max-width: 1500px; }
     .hero {
         background: linear-gradient(120deg, #0f2f52 0%, #1d4e89 45%, #0f9f9a 100%);
         color: white; padding: 1.8rem 2rem; border-radius: 22px; margin-bottom: 1.2rem;
