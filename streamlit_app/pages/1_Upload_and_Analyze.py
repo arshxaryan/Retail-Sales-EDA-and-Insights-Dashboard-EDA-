@@ -32,24 +32,25 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     html, body, [class*="css"], .stMarkdown, p, label, span, div { font-family: 'Inter', sans-serif; }
-    .stApp { background: linear-gradient(180deg, #f8fafc 0%, #eef4f8 100%); color: #1E293B; }
+    .stApp { background: radial-gradient(circle at top, #16263d 0%, #0f172a 45%, #0b1220 100%); color: #E5EEF7; }
     .block-container { padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px; }
     .hero {
-        background: linear-gradient(120deg, #0f766e 0%, #2a9d8f 45%, #2563a8 100%);
+        background: linear-gradient(120deg, #0f2f52 0%, #1d4e89 45%, #0f9f9a 100%);
         color: white; padding: 1.8rem 2rem; border-radius: 22px; margin-bottom: 1.2rem;
-        box-shadow: 0 14px 36px rgba(15,118,110,0.16);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.08);
     }
     .hero h1 { margin: 0; font-size: 2.05rem; font-weight: 800; color: #fff !important; }
-    .hero p { margin: .55rem 0 0 0; opacity: .96; color: #eaf4ff !important; }
-    .hero-badge { display:inline-block; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:0.28rem 0.7rem; border-radius:999px; font-size:0.78rem; font-weight:600; margin-bottom:0.8rem; }
+    .hero p { margin: .55rem 0 0 0; opacity: .96; color: #dbeafe !important; }
+    .hero-badge { display:inline-block; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18); color:#fff; padding:0.28rem 0.7rem; border-radius:999px; font-size:0.78rem; font-weight:600; margin-bottom:0.8rem; }
 
     /* Sidebar dark blue theme + visibility */
-    section[data-testid="stSidebar"] { background: linear-gradient(180deg, #163a5f 0%, #1e4f7a 100%) !important; border-right:1px solid #274c6d; }
+    section[data-testid="stSidebar"] { background: linear-gradient(180deg, #102a43 0%, #163a5f 100%) !important; border-right:1px solid #274c6d; }
     section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3,
     section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span,
     section[data-testid="stSidebar"] div, section[data-testid="stSidebar"] small,
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
-    section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] * { color:#F1F5F9 !important; -webkit-text-fill-color:#F1F5F9 !important; }
+    section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+    section[data-testid="stSidebar"] [data-testid="stSidebarNav"] * { color:#F1F5F9 !important; -webkit-text-fill-color:#F1F5F9 !important; }
     section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * { color:#CBD5E1 !important; -webkit-text-fill-color:#CBD5E1 !important; }
     section[data-testid="stSidebar"] [data-baseweb="select"] > div,
     section[data-testid="stSidebar"] [data-baseweb="input"] > div,
@@ -66,23 +67,33 @@ st.markdown(
     li[role="option"], li[role="option"] * { color:#1E293B !important; background:#fff !important; -webkit-text-fill-color:#1E293B !important; }
 
     [data-testid="stMetric"] {
-        min-height: 120px; background: #fff; padding: 1rem 1.1rem; border-radius: 18px;
-        border: 1px solid #e7edf4; box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+        min-height: 120px; background: linear-gradient(180deg, #1a2740 0%, #152238 100%); padding: 1rem 1.1rem; border-radius: 18px;
+        border: 1px solid #2a3f5f; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
     }
-    [data-testid="stMetricLabel"] p { color:#64748b !important; font-weight:600 !important; }
-    [data-testid="stMetricValue"] { color:#0f172a !important; font-weight:800 !important; }
+    [data-testid="stMetricLabel"] p { color:#B6C7DA !important; font-weight:600 !important; }
+    [data-testid="stMetricValue"] { color:#F8FAFC !important; font-weight:800 !important; }
     [data-testid="stPlotlyChart"] {
-        background: #fff; border: 1px solid #e7edf4; border-radius: 18px; padding: 0.6rem;
-        box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+        background: #152238; border: 1px solid #2a3f5f; border-radius: 18px; padding: 0.6rem;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.2);
     }
-    [data-testid="stDataFrame"] { border-radius: 14px; overflow: hidden; border: 1px solid #e7edf4; background:#fff; }
+    [data-testid="stDataFrame"] { border-radius: 14px; overflow: hidden; border: 1px solid #2a3f5f; background:#152238; }
     .stDownloadButton button, .stButton button {
-        border-radius: 12px !important; border: 1px solid #cfe0ef !important; font-weight: 600 !important;
-        background: #ffffff !important; color: #163a5f !important; min-height: 44px;
+        border-radius: 12px !important; border: 1px solid #3a5a7f !important; font-weight: 600 !important;
+        background: #1a2f4a !important; color: #F1F5F9 !important; min-height: 44px;
     }
-    .stDownloadButton button:hover, .stButton button:hover { border-color:#2563a8 !important; color:#2563a8 !important; }
-    h2, h3 { color: #163a5f !important; font-weight: 800 !important; letter-spacing: -0.02em; }
-    .stCaption, [data-testid="stCaptionContainer"] * { color:#64748b !important; }
+    .stDownloadButton button:hover, .stButton button:hover { border-color:#60a5fa !important; color:#fff !important; background:#23405f !important; }
+    h1,h2,h3,h4 { color: #F1F5F9 !important; font-weight: 800 !important; letter-spacing: -0.02em; }
+    p, li, label, span, div { color: #E5EEF7; }
+    .stCaption, [data-testid="stCaptionContainer"] * { color:#B6C7DA !important; }
+    .stMarkdown, [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { color:#E5EEF7 !important; }
+    .stTextInput input, .stNumberInput input, .stDateInput input, .stTextArea textarea {
+        background:#13243a !important; color:#F1F5F9 !important; -webkit-text-fill-color:#F1F5F9 !important;
+        border:1px solid #35506f !important; border-radius:10px !important;
+    }
+    [data-baseweb="select"] > div { background:#13243a !important; border-color:#35506f !important; }
+    [data-baseweb="select"] * { color:#F1F5F9 !important; -webkit-text-fill-color:#F1F5F9 !important; }
+    details { background:#152238; border:1px solid #2a3f5f; border-radius:14px; padding:0.2rem 0.5rem; }
+    details summary, details summary * { color:#F1F5F9 !important; }
     @media (max-width: 900px) { .hero { padding: 1.3rem 1.1rem; } .hero h1 { font-size: 1.6rem; } }
     </style>
     <div class="hero">
@@ -204,16 +215,16 @@ def style_fig(fig):
     try:
         fig.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="#fbfdff",
-            font={"family": "Inter", "color": "#334155"},
-            title_font={"size": 18, "color": "#163a5f", "family": "Inter"},
-            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
-            hoverlabel={"bgcolor": "#ffffff", "font_size": 12, "font_family": "Inter"},
+            plot_bgcolor="#13243a",
+            font={"family": "Inter", "color": "#D7E5F3"},
+            title_font={"size": 18, "color": "#F1F5F9", "family": "Inter"},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
+            hoverlabel={"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
             margin=dict(l=50, r=30, t=70, b=60),
-            colorway=["#2563a8", "#14a3a1", "#f59e0b", "#7c3aed", "#ef4444", "#0f766e"],
+            colorway=["#60a5fa", "#2dd4bf", "#fbbf24", "#a78bfa", "#f87171", "#34d399"],
         )
-        fig.update_xaxes(gridcolor="#edf2f7", linecolor="#dbe5f0", automargin=True)
-        fig.update_yaxes(gridcolor="#edf2f7", linecolor="#dbe5f0", automargin=True)
+        fig.update_xaxes(gridcolor="#2a3f5f", linecolor="#3a5270", automargin=True, tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"})
+        fig.update_yaxes(gridcolor="#2a3f5f", linecolor="#3a5270", automargin=True, tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"})
     except Exception:
         pass
     return fig

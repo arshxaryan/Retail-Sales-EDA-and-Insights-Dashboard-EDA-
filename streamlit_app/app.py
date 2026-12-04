@@ -51,264 +51,154 @@ st.markdown(
         font-family: 'Inter', sans-serif;
     }
     .stApp {
-        background: linear-gradient(180deg, #f8fafc 0%, #eef4f8 100%);
-        color: #1E293B;
+        background: radial-gradient(circle at top, #16263d 0%, #0f172a 45%, #0b1220 100%);
+        color: #E5EEF7;
     }
-    .block-container {
-        padding-top: 1.2rem;
-        padding-bottom: 2rem;
-        max-width: 1500px;
-    }
+    .block-container { padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px; }
 
     /* ---------- HERO ---------- */
     .hero {
-        background: linear-gradient(120deg, #163a5f 0%, #2563a8 45%, #14a3a1 100%);
+        background: linear-gradient(120deg, #0f2f52 0%, #1d4e89 45%, #0f9f9a 100%);
         color: #ffffff;
         padding: 1.8rem 2rem;
         border-radius: 22px;
         margin-bottom: 1.2rem;
-        box-shadow: 0 14px 36px rgba(22, 58, 95, 0.18);
-        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255,255,255,0.08);
     }
-    .hero h1 {
-        margin: 0;
-        font-size: 2.05rem;
-        font-weight: 800;
-        color: #ffffff !important;
-        letter-spacing: -0.02em;
-    }
-    .hero p {
-        margin: .55rem 0 0 0;
-        opacity: .96;
-        font-size: 1rem;
-        color: #eaf4ff !important;
-        max-width: 900px;
-    }
+    .hero h1 { margin: 0; font-size: 2.05rem; font-weight: 800; color: #ffffff !important; letter-spacing: -0.02em; }
+    .hero p { margin: .55rem 0 0 0; opacity: .96; font-size: 1rem; color: #dbeafe !important; max-width: 900px; }
     .hero-badge {
-        display: inline-block;
-        background: rgba(255,255,255,0.14);
-        border: 1px solid rgba(255,255,255,0.2);
-        color: #fff;
-        padding: 0.28rem 0.7rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 600;
-        margin-bottom: 0.8rem;
+        display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+        color: #fff; padding: 0.28rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.8rem;
     }
 
     /* ---------- SIDEBAR (DARK BLUE THEME, HIGH VISIBILITY) ---------- */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #163a5f 0%, #1e4f7a 100%) !important;
+        background: linear-gradient(180deg, #102a43 0%, #163a5f 100%) !important;
         border-right: 1px solid #274c6d;
-        box-shadow: 2px 0 18px rgba(15, 23, 42, 0.08);
+        box-shadow: 2px 0 18px rgba(0, 0, 0, 0.2);
     }
-    section[data-testid="stSidebar"] > div {
-        background: transparent !important;
-    }
-    section[data-testid="stSidebar"] .block-container {
-        padding-top: 1.2rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-    /* Readable light text on dark blue sidebar */
-    section[data-testid="stSidebar"] h1,
-    section[data-testid="stSidebar"] h2,
-    section[data-testid="stSidebar"] h3,
-    section[data-testid="stSidebar"] label,
-    section[data-testid="stSidebar"] p,
-    section[data-testid="stSidebar"] span,
-    section[data-testid="stSidebar"] div,
-    section[data-testid="stSidebar"] small,
+    section[data-testid="stSidebar"] > div { background: transparent !important; }
+    section[data-testid="stSidebar"] .block-container { padding-top: 1.2rem; padding-left: 1rem; padding-right: 1rem; }
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] div, section[data-testid="stSidebar"] small,
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
     section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] label,
-    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] {
-        color: #F1F5F9 !important;
-    }
-    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
-    section[data-testid="stSidebar"] .stCaption,
-    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] p {
-        color: #CBD5E1 !important;
-    }
-    section[data-testid="stSidebar"] [data-testid="stMetricValue"] {
-        color: #5eead4 !important;
-        font-weight: 700 !important;
-    }
-    section[data-testid="stSidebar"] hr {
-        border-color: rgba(255,255,255,0.18) !important;
-    }
-    /* Inputs stay white for readability, text dark */
-    section[data-testid="stSidebar"] input,
-    section[data-testid="stSidebar"] textarea {
-        color: #1E293B !important;
-        -webkit-text-fill-color: #1E293B !important;
-        background: #ffffff !important;
-    }
-    section[data-testid="stSidebar"] [data-baseweb="select"] > div,
-    section[data-testid="stSidebar"] [data-baseweb="input"] > div,
-    section[data-testid="stSidebar"] [data-baseweb="base-input"] > div {
-        background: #ffffff !important;
-        border: 1px solid #c7d7ea !important;
-        border-radius: 12px !important;
-        color: #1E293B !important;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.06);
-    }
-    section[data-testid="stSidebar"] [data-baseweb="select"] * {
-        color: #1E293B !important;
-        -webkit-text-fill-color: #1E293B !important;
-    }
-    section[data-testid="stSidebar"] [data-baseweb="select"] span {
-        color: #1E293B !important;
-    }
-    section[data-testid="stSidebar"] [data-baseweb="tag"] {
-        background: #dbeafe !important;
-        color: #1E293B !important;
-        border-radius: 8px !important;
-    }
-    section[data-testid="stSidebar"] [data-baseweb="tag"] span {
-        color: #1E293B !important;
-    }
-    section[data-testid="stSidebar"] svg {
-        fill: #E2E8F0 !important;
-        color: #E2E8F0 !important;
-    }
-    /* Keep icons dark inside white input controls */
-    section[data-testid="stSidebar"] [data-baseweb="select"] svg,
-    section[data-testid="stSidebar"] [data-baseweb="input"] svg,
-    section[data-testid="stSidebar"] [data-baseweb="base-input"] svg {
-        fill: #475569 !important;
-        color: #475569 !important;
-    }
-    /* Sidebar nav links */
+    section[data-testid="stSidebar"] [data-testid="stMetricLabel"],
     section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a,
     section[data-testid="stSidebar"] [data-testid="stSidebarNav"] span {
         color: #F1F5F9 !important;
     }
-    section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover {
-        background: rgba(255,255,255,0.08) !important;
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
+    section[data-testid="stSidebar"] .stCaption,
+    section[data-testid="stSidebar"] [data-testid="stMetricLabel"] p { color: #CBD5E1 !important; }
+    section[data-testid="stSidebar"] [data-testid="stMetricValue"] { color: #5eead4 !important; font-weight: 700 !important; }
+    section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,0.18) !important; }
+    /* Inputs stay white for readability, text dark */
+    section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] textarea {
+        color: #1E293B !important; -webkit-text-fill-color: #1E293B !important; background: #ffffff !important;
     }
-    section[data-testid="stSidebar"] [data-testid="stDateInput"] input {
-        color: #1E293B !important;
+    section[data-testid="stSidebar"] [data-baseweb="select"] > div,
+    section[data-testid="stSidebar"] [data-baseweb="input"] > div,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] > div {
+        background: #ffffff !important; border: 1px solid #c7d7ea !important; border-radius: 12px !important;
+        color: #1E293B !important; box-shadow: 0 1px 2px rgba(0,0,0,0.12);
     }
+    section[data-testid="stSidebar"] [data-baseweb="select"] *, section[data-testid="stSidebar"] [data-baseweb="select"] span { color: #1E293B !important; -webkit-text-fill-color: #1E293B !important; }
+    section[data-testid="stSidebar"] [data-baseweb="tag"] { background: #dbeafe !important; color: #1E293B !important; border-radius: 8px !important; }
+    section[data-testid="stSidebar"] [data-baseweb="tag"] span { color: #1E293B !important; -webkit-text-fill-color: #1E293B !important; }
+    section[data-testid="stSidebar"] svg { fill: #E2E8F0 !important; color: #E2E8F0 !important; }
+    section[data-testid="stSidebar"] [data-baseweb="select"] svg,
+    section[data-testid="stSidebar"] [data-baseweb="input"] svg,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] svg { fill: #475569 !important; color: #475569 !important; }
+    section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover { background: rgba(255,255,255,0.08) !important; }
 
     /* Dropdown/menu popover readability */
     div[data-baseweb="popover"], div[data-baseweb="menu"], ul[role="listbox"] {
-        background: #ffffff !important;
-        color: #1E293B !important;
-        border: 1px solid #dbe5f0 !important;
+        background: #ffffff !important; color: #1E293B !important; border: 1px solid #dbe5f0 !important;
     }
-    li[role="option"], li[role="option"] * {
-        color: #1E293B !important;
-        background: #ffffff !important;
-    }
-    li[role="option"]:hover, li[role="option"][aria-selected="true"] {
-        background: #eff6ff !important;
-        color: #0f172a !important;
-    }
+    li[role="option"], li[role="option"] * { color: #1E293B !important; background: #ffffff !important; -webkit-text-fill-color: #1E293B !important; }
+    li[role="option"]:hover, li[role="option"][aria-selected="true"] { background: #eff6ff !important; color: #0f172a !important; }
 
     /* ---------- KPI CARDS ---------- */
-    .kpi-grid { margin-top: .25rem; margin-bottom: .25rem; }
     .kpi-card {
-        background: #ffffff;
-        border: 1px solid #e7edf4;
+        background: linear-gradient(180deg, #1a2740 0%, #152238 100%);
+        border: 1px solid #2a3f5f;
         border-radius: 18px;
         padding: 1rem 1.1rem;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
         min-height: 128px;
-        position: relative;
-        overflow: hidden;
+        position: relative; overflow: hidden;
         transition: transform .18s ease, box-shadow .18s ease;
     }
-    .kpi-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3); }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-    .kpi-label { color: #64748b; font-size: .86rem; font-weight: 600; margin-bottom: .45rem; }
-    .kpi-value { color: #0f172a; font-size: 1.85rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-    .kpi-icon {
-        width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-        font-size: 1.15rem; font-weight: 700;
-    }
-    .kpi-note { margin-top: .55rem; color: #64748b; font-size: .78rem; }
-    .kpi-blue .kpi-icon { background: #e8f1ff; color: #2563eb; }
-    .kpi-green .kpi-icon { background: #eafaf3; color: #059669; }
-    .kpi-teal .kpi-icon { background: #e8fbf8; color: #0f766e; }
-    .kpi-amber .kpi-icon { background: #fff7e6; color: #d97706; }
-    .kpi-violet .kpi-icon { background: #f3efff; color: #7c3aed; }
-    .kpi-accent {
-        position: absolute; right: -20px; top: -20px; width: 90px; height: 90px; border-radius: 50%; opacity: .45;
-    }
-    .kpi-blue .kpi-accent { background: #dbeafe; }
-    .kpi-green .kpi-accent { background: #d1fae5; }
-    .kpi-teal .kpi-accent { background: #ccfbf1; }
-    .kpi-amber .kpi-accent { background: #fef3c7; }
-    .kpi-violet .kpi-accent { background: #ede9fe; }
+    .kpi-label { color: #B6C7DA; font-size: .86rem; font-weight: 600; margin-bottom: .45rem; }
+    .kpi-value { color: #F8FAFC; font-size: 1.85rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .kpi-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 700; }
+    .kpi-note { margin-top: .55rem; color: #94A9C0; font-size: .78rem; }
+    .kpi-blue .kpi-icon { background: rgba(59,130,246,0.18); color: #60a5fa; }
+    .kpi-green .kpi-icon { background: rgba(16,185,129,0.18); color: #34d399; }
+    .kpi-teal .kpi-icon { background: rgba(20,184,166,0.18); color: #2dd4bf; }
+    .kpi-amber .kpi-icon { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .kpi-violet .kpi-icon { background: rgba(139,92,246,0.18); color: #a78bfa; }
+    .kpi-accent { position: absolute; right: -20px; top: -20px; width: 90px; height: 90px; border-radius: 50%; opacity: .18; }
+    .kpi-blue .kpi-accent { background: #60a5fa; }
+    .kpi-green .kpi-accent { background: #34d399; }
+    .kpi-teal .kpi-accent { background: #2dd4bf; }
+    .kpi-amber .kpi-accent { background: #fbbf24; }
+    .kpi-violet .kpi-accent { background: #a78bfa; }
 
     /* ---------- CHARTS / CONTAINERS ---------- */
     [data-testid="stPlotlyChart"] {
-        background: #ffffff;
-        border: 1px solid #e7edf4;
+        background: #152238;
+        border: 1px solid #2a3f5f;
         border-radius: 18px;
         padding: 0.6rem;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
         overflow: hidden;
     }
-    [data-testid="stPlotlyChart"]:hover {
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
+    [data-testid="stPlotlyChart"]:hover { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28); }
     [data-testid="stDataFrame"] {
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid #e7edf4;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-        background: #fff;
+        border-radius: 14px; overflow: hidden; border: 1px solid #2a3f5f;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); background: #152238;
     }
 
     /* ---------- TYPOGRAPHY / SECTIONS ---------- */
-    h2, h3 {
-        color: #163a5f !important;
-        letter-spacing: -0.02em;
-        font-weight: 800 !important;
-    }
-    .section-sub {
-        color: #64748b;
-        margin-top: -0.4rem;
-        margin-bottom: 0.8rem;
-        font-size: 0.95rem;
-    }
-    .stCaption, [data-testid="stCaptionContainer"] * {
-        color: #64748b !important;
-    }
+    h1, h2, h3, h4 { color: #F1F5F9 !important; letter-spacing: -0.02em; font-weight: 800 !important; }
+    p, li, label, span, div { color: #E5EEF7; }
+    .section-sub { color: #B6C7DA !important; margin-top: -0.4rem; margin-bottom: 0.8rem; font-size: 0.95rem; }
+    .stCaption, [data-testid="stCaptionContainer"] * { color: #B6C7DA !important; }
+    .stMarkdown, [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { color: #E5EEF7 !important; }
 
     /* ---------- BUTTONS ---------- */
     .stDownloadButton button, .stButton button {
-        border-radius: 12px !important;
-        border: 1px solid #cfe0ef !important;
-        font-weight: 600 !important;
-        background: #ffffff !important;
-        color: #163a5f !important;
-        min-height: 44px;
-        box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+        border-radius: 12px !important; border: 1px solid #3a5a7f !important; font-weight: 600 !important;
+        background: #1a2f4a !important; color: #F1F5F9 !important; min-height: 44px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
-    .stDownloadButton button:hover, .stButton button:hover {
-        border-color: #2563a8 !important;
-        color: #2563a8 !important;
-        background: #f8fbff !important;
-    }
+    .stDownloadButton button:hover, .stButton button:hover { border-color: #60a5fa !important; color: #ffffff !important; background: #23405f !important; }
 
-    /* ---------- EXPANDER / INFO ---------- */
-    details {
-        background: #ffffff;
-        border: 1px solid #e7edf4;
-        border-radius: 14px;
-        padding: 0.2rem 0.5rem;
+    /* ---------- INPUTS / WIDGETS (MAIN) ---------- */
+    .stTextInput input, .stNumberInput input, .stDateInput input, .stTextArea textarea {
+        background: #13243a !important; color: #F1F5F9 !important; -webkit-text-fill-color: #F1F5F9 !important;
+        border: 1px solid #35506f !important; border-radius: 10px !important;
     }
+    [data-baseweb="select"] > div { background: #13243a !important; border-color: #35506f !important; }
+    [data-baseweb="select"] * { color: #F1F5F9 !important; -webkit-text-fill-color: #F1F5F9 !important; }
+    [data-baseweb="tag"] { background: #244766 !important; }
+    [data-baseweb="tag"] span { color: #F1F5F9 !important; }
+
+    /* ---------- EXPANDER / ALERTS ---------- */
+    details { background: #152238; border: 1px solid #2a3f5f; border-radius: 14px; padding: 0.2rem 0.5rem; }
+    details summary, details summary * { color: #F1F5F9 !important; }
+    [data-testid="stAlert"] { border-radius: 12px; }
 
     /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 1100px) {
-        .kpi-value { font-size: 1.55rem; }
-    }
+    @media (max-width: 1100px) { .kpi-value { font-size: 1.55rem; } }
     @media (max-width: 900px) {
         .hero { padding: 1.3rem 1.1rem; border-radius: 16px; }
         .hero h1 { font-size: 1.65rem; }
@@ -321,7 +211,6 @@ st.markdown(
         .kpi-card { min-height: 110px; }
         .kpi-value { font-size: 1.45rem; }
     }
-    /* Prevent overflow */
     .main .block-container { overflow-x: hidden; }
     [data-testid="stPlotlyChart"] > div { width: 100% !important; }
     </style>
@@ -398,13 +287,13 @@ def filter_data(df: pd.DataFrame) -> pd.DataFrame:
 def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None:
     """Apply consistent title, axis labels and a one-line insight."""
     layout: dict = {
-        "title": {"text": f"<b>{title}</b>", "font": {"size": 18, "color": "#163a5f", "family": "Inter"}},
+        "title": {"text": f"<b>{title}</b>", "font": {"size": 18, "color": "#F1F5F9", "family": "Inter"}},
         "paper_bgcolor": "rgba(0,0,0,0)",
-        "plot_bgcolor": "#fbfdff",
-        "font": {"family": "Inter", "color": "#334155"},
-        "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
-        "hoverlabel": {"bgcolor": "#ffffff", "font_size": 12, "font_family": "Inter"},
-        "colorway": ["#2563a8", "#14a3a1", "#f59e0b", "#7c3aed", "#ef4444", "#0f766e"],
+        "plot_bgcolor": "#13243a",
+        "font": {"family": "Inter", "color": "#D7E5F3"},
+        "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
+        "hoverlabel": {"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
+        "colorway": ["#60a5fa", "#2dd4bf", "#fbbf24", "#a78bfa", "#f87171", "#34d399"],
         "annotations": [
             dict(
                 x=0.5,
@@ -413,7 +302,7 @@ def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None
                 yref="paper",
                 text=f"<i>Insight: {insight}</i>",
                 showarrow=False,
-                font=dict(size=12, color="#64748b"),
+                font=dict(size=12, color="#B6C7DA"),
             )
         ],
         "margin": dict(l=60, r=30, t=75, b=215),
@@ -424,18 +313,22 @@ def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None
             **(fig.layout.xaxis.to_plotly_json() if fig.layout.xaxis else {}),
             "title_standoff": 32,
             "automargin": True,
-            "gridcolor": "#edf2f7",
-            "linecolor": "#dbe5f0",
-            "zerolinecolor": "#e5eaf1",
+            "gridcolor": "#2a3f5f",
+            "linecolor": "#3a5270",
+            "zerolinecolor": "#3a5270",
+            "tickfont": {"color": "#C8D8EA"},
+            "title": {"font": {"color": "#D7E5F3"}},
         }
     if y:
         layout["yaxis_title"] = y
         layout["yaxis"] = {
             **(fig.layout.yaxis.to_plotly_json() if fig.layout.yaxis else {}),
             "automargin": True,
-            "gridcolor": "#edf2f7",
-            "linecolor": "#dbe5f0",
-            "zerolinecolor": "#e5eaf1",
+            "gridcolor": "#2a3f5f",
+            "linecolor": "#3a5270",
+            "zerolinecolor": "#3a5270",
+            "tickfont": {"color": "#C8D8EA"},
+            "title": {"font": {"color": "#D7E5F3"}},
         }
     fig.update_layout(**layout)
 
@@ -523,24 +416,26 @@ def main() -> None:
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=trend["Order Month"], y=trend["Total Sales"],
-            mode="lines+markers", name="Total Sales", line=dict(color="#1D3557"),
+            mode="lines+markers", name="Total Sales", line=dict(color="#60a5fa", width=3),
+            marker=dict(size=7),
         ))
         fig.add_trace(go.Scatter(
             x=trend["Order Month"], y=trend["Total Profit"],
-            mode="lines+markers", name="Total Profit", line=dict(color="#E76F51"),
+            mode="lines+markers", name="Total Profit", line=dict(color="#2dd4bf", width=3),
+            marker=dict(size=7),
             yaxis="y2",
         ))
         peak = trend.loc[trend["Total Sales"].idxmax(), "Order Month"]
         fig.update_layout(
-            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 18, "color": "#163a5f", "family": "Inter"}},
+            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 18, "color": "#F1F5F9", "family": "Inter"}},
             paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="#fbfdff",
-            font={"family": "Inter", "color": "#334155"},
-            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
-            hoverlabel={"bgcolor": "#ffffff", "font_size": 12, "font_family": "Inter"},
-            xaxis=dict(title="Order Month", title_standoff=32, automargin=True, gridcolor="#edf2f7", linecolor="#dbe5f0"),
-            yaxis=dict(title="Total Sales", automargin=True, gridcolor="#edf2f7", linecolor="#dbe5f0"),
-            yaxis2=dict(title="Total Profit", overlaying="y", side="right", automargin=True, gridcolor="#edf2f7"),
+            plot_bgcolor="#13243a",
+            font={"family": "Inter", "color": "#D7E5F3"},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
+            hoverlabel={"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
+            xaxis=dict(title="Order Month", title_standoff=32, automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
+            yaxis=dict(title="Total Sales", automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
+            yaxis2=dict(title="Total Profit", overlaying="y", side="right", automargin=True, gridcolor="#2a3f5f", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
             margin=dict(l=60, r=60, t=75, b=215),
             annotations=[dict(
                 x=0.5,
@@ -549,7 +444,7 @@ def main() -> None:
                 yref="paper",
                 text=f"<i>Insight: {peak} is the strongest sales month in the filtered view.</i>",
                 showarrow=False,
-                font=dict(size=12, color="#64748b"),
+                font=dict(size=12, color="#B6C7DA"),
             )],
         )
         st.plotly_chart(fig, width="stretch")
