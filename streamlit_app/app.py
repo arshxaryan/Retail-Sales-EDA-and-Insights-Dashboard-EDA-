@@ -377,15 +377,15 @@ def filter_data(df: pd.DataFrame) -> pd.DataFrame:
 def chart_title(fig, title: str, insight: str, x: str = "", y: str = "") -> None:
     """Apply consistent title and axis styling; store the insight for below the chart."""
     layout: dict = {
-        "title": {"text": f"<b>{title}</b>", "font": {"size": 17, "color": "#F1F5F9", "family": "Inter"}},
+        "title": {"text": f"<b>{title}</b>", "font": {"size": 14, "color": "#F1F5F9", "family": "Inter"}},
         "paper_bgcolor": "rgba(0,0,0,0)",
         "plot_bgcolor": "#13243a",
         "font": {"family": "Inter", "color": "#D7E5F3"},
-        "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
+        "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3", "size": 10}, "title": {"text": ""}},
         "hoverlabel": {"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
         "colorway": ["#60a5fa", "#2dd4bf", "#fbbf24", "#a78bfa", "#f87171", "#34d399"],
         "meta": {"insight": insight},
-        "margin": dict(l=45, r=20, t=65, b=70),
+        "margin": dict(l=45, r=30, t=105, b=70),
     }
     if x:
         layout["xaxis_title"] = x
@@ -525,16 +525,16 @@ def main() -> None:
         ))
         peak = trend.loc[trend["Total Sales"].idxmax(), "Order Month"]
         fig.update_layout(
-            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 17, "color": "#F1F5F9", "family": "Inter"}},
+            title={"text": "<b>Monthly Sales and Profit Trend</b>", "font": {"size": 14, "color": "#F1F5F9", "family": "Inter"}},
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="#13243a",
             font={"family": "Inter", "color": "#D7E5F3"},
-            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3"}},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1, "font": {"color": "#D7E5F3", "size": 10}, "title": {"text": ""}},
             hoverlabel={"bgcolor": "#1a2f4a", "font_size": 12, "font_family": "Inter", "font_color": "#F1F5F9"},
             xaxis=dict(title="Order Month", title_standoff=14, automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
             yaxis=dict(title="Total Sales", automargin=True, gridcolor="#2a3f5f", linecolor="#3a5270", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
             yaxis2=dict(title="Total Profit", overlaying="y", side="right", automargin=True, gridcolor="#2a3f5f", tickfont={"color": "#C8D8EA"}, title_font={"color": "#D7E5F3"}),
-            margin=dict(l=55, r=55, t=65, b=70),
+            margin=dict(l=55, r=55, t=105, b=70),
             meta={"insight": f"{peak} is the strongest sales month in the filtered view."},
         )
         show_chart(fig)
@@ -586,6 +586,8 @@ def main() -> None:
         chart_title(fig, "Discount Distribution by Category",
                     "Wider boxes mean more discount variation; watch categories with high medians.",
                     "Category", "Discount (0-1)")
+        # x-axis already labels the categories, so the colour legend is redundant
+        fig.update_layout(showlegend=False)
         show_chart(fig)
 
     with c6:
