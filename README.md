@@ -160,3 +160,9 @@ py scripts/build_notebook.py
 ```
 
 If you edit the pipeline, rebuild the notebook before submitting.
+
+## 9) Deployment
+
+See `DEPLOYMENT.md` for step-by-step hosting instructions (Streamlit Community Cloud, Render, or any Python host) and how to set `LLM_API_KEY` securely.
+
+> This is a Python/Streamlit app. It cannot run on a plain static HTML site; the host must support Python.
